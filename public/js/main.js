@@ -302,6 +302,7 @@ function renderModal(asset, reqToken) {
     ['ขนาดไฟล์',    formatBytes(asset.fileSize)],
     ['ความยาว',      asset.duration ? formatDuration(asset.duration) : null],
     ['ความละเอียด',  (asset.width && asset.height) ? asset.width + ' × ' + asset.height + ' px' : null],
+    ['พรีวิวจาก Proxy', asset.previewProxyName || null],
   ];
   modalMeta.innerHTML = fields
     .filter(function (f) { return f[1]; })
@@ -312,22 +313,25 @@ function renderModal(asset, reqToken) {
 
   // ── Action buttons ─────────────────────────────────────────
   var actions = '';
-  var dlUrl = asset.highResUrl || asset.previewUrl;
+  var isDrive = asset.source === 'drive';
+  // Drive files: download leads to the Google Drive page via /download (server-side log)
+  var dlUrl = isDrive ? _driveDownloadUrl(asset) : (asset.highResUrl || asset.previewUrl);
   if (dlUrl) {
-    var label = 'ดาวน์โหลด Hi-res';
+    var label = isDrive ? 'ดาวน์โหลด (Google Drive)' : 'ดาวน์โหลด Hi-res';
     actions += '<a href="' + escHtml(dlUrl) + '" target="_blank" rel="noopener" class="btn btn--primary">' + label + '</a>';
   }
-  if (asset.previewUrl && asset.previewUrl !== dlUrl && !asset.previewIsIframe) {
+  if (!isDrive && asset.previewUrl && asset.previewUrl !== dlUrl && !asset.previewIsIframe) {
     actions += '<a href="' + escHtml(asset.previewUrl) + '" target="_blank" rel="noopener" class="btn btn--ghost">ดาวน์โหลด Low-res</a>';
   }
-  if (asset.source === 'drive' && asset.externalUrl) {
+  if (isDrive && asset.externalUrl) {
     actions += '<a href="' + escHtml(asset.externalUrl) + '" target="_blank" rel="noopener" class="btn btn--ghost">เปิดใน Google Drive</a>';
   }
   modalActions.innerHTML = actions;
 
-  // Log download clicks
+  // Log download clicks (skip /download/ links — the server logs those redirects)
   modalActions.querySelectorAll('a[href]').forEach(function (a) {
     a.addEventListener('click', function () {
+      if ((a.getAttribute('href') || '').indexOf('/download/') === 0) return;
       fetch('/log/download', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -512,6 +516,14 @@ if (themeToggle) {
 }
 
 // ── Helpers ───────────────────────────────────────────────────
+// Download URL for a Drive asset — goes through our /download redirect so the
+// server logs it, then lands on the Google Drive page (Google serves the file).
+function _driveDownloadUrl(asset) {
+  return '/download/' + encodeURIComponent(asset.id) +
+    '?title=' + encodeURIComponent(asset.title || '') +
+    '&type=' + encodeURIComponent(asset.mediaType || '');
+}
+
 function escHtml(str) {
   if (str == null) return '';
   return String(str)
@@ -603,11 +615,14 @@ if (_dlBtn) {
       var count = 0;
       results.forEach(function (data, i) {
         if (data && data.success && data.asset) {
-          var url = data.asset.highResUrl || data.asset.previewUrl;
+          var isDrv = data.asset.source === 'drive';
+          var url = isDrv ? _driveDownloadUrl(data.asset) : (data.asset.highResUrl || data.asset.previewUrl);
           if (url) {
             setTimeout(function () { window.open(url, '_blank', 'noopener'); }, i * 150);
-            fetch('/log/download', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ assetId: data.asset.id, title: data.asset.title, mediaType: data.asset.mediaType }) });
+            if (!isDrv) { // drive downloads are logged server-side by /download
+              fetch('/log/download', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ assetId: data.asset.id, title: data.asset.title, mediaType: data.asset.mediaType }) });
+            }
             count++;
           }
         }

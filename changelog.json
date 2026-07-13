@@ -1,11 +1,64 @@
 [
   {
+    "version": "2.12.0",
+    "date": "2026-07-11",
+    "title": "ดาวน์โหลดผ่าน Google Drive + พรีวิววิดีโอจากไฟล์ Proxy กล้อง",
+    "entries": [
+      {
+        "type": "added",
+        "text": "ปุ่มดาวน์โหลดของไฟล์จาก Drive พาไปหน้า Google Drive โดยตรง (ผ่าน /download ที่บันทึก log ฝั่งเซิร์ฟเวอร์) — Google เป็นคนเสิร์ฟไฟล์ ไม่กินแบนด์วิดท์เซิร์ฟเวอร์เรา"
+      },
+      {
+        "type": "added",
+        "text": "วิดีโอจาก Drive เล่นพรีวิวจากไฟล์ proxy MP4 ของกล้องอัตโนมัติ (จับคู่ชื่อแบบ Sony Sub folder เช่น C0001.MXF ↔ C0001S03.MP4) — master .MXF ที่ Drive ไม่มีพรีวิวก็ดูได้แล้ว"
+      },
+      {
+        "type": "added",
+        "text": "ค้นหาเจอไฟล์ master .MXF ใน Drive แล้ว (เดิมถูกกรองทิ้งเพราะ mimeType เป็น application/mxf ไม่ใช่ video/*)"
+      },
+      {
+        "type": "fixed",
+        "text": "CSP บล็อก iframe พรีวิววิดีโอจาก Drive (frameSrc 'none' ตั้งแต่ v2.10) — เปิดให้ drive.google.com แล้ว"
+      },
+      {
+        "type": "fixed",
+        "text": "CSP บล็อกรูปพรีวิวจาก Drive ใน popup — เพิ่ม drive.google.com / googleusercontent.com ใน imgSrc"
+      },
+      {
+        "type": "improved",
+        "text": "Thumbnail ของผลค้นหา Drive ใช้ลิงก์จากผลค้นหาโดยตรง (cache 30 นาที) — ลดการยิง Drive API จาก N ครั้งต่อหน้าเหลือ 0"
+      },
+      {
+        "type": "improved",
+        "text": "จับคู่ proxy จำกัดขอบเขตโฟลเดอร์ (โฟลเดอร์เดียวกัน หรือโฟลเดอร์พี่น้อง Clip/Sub ใต้การ์ดเดียวกัน) — กันจับคู่ผิดข้ามกองถ่ายเพราะกล้อง Sony รีเซ็ตเลขคลิปทุกการ์ด"
+      },
+      {
+        "type": "fixed",
+        "text": "Thumbnail cache แยกตามผู้ใช้ + จำผลว่าไฟล์ไหนไม่มี thumbnail (MXF) — ไม่ยิง API ซ้ำและไม่เสิร์ฟ thumbnail ข้ามสิทธิ์ผู้ใช้"
+      },
+      {
+        "type": "fixed",
+        "text": "กัน CSRF ที่ /download และ /log/download (ปฏิเสธ request ข้ามไซต์ผ่าน Sec-Fetch-Site) — กันปลอมบันทึกดาวน์โหลดในชื่อคนอื่น"
+      },
+      {
+        "type": "added",
+        "text": "ค้นหาเจอ MXF ที่ mimeType เป็น application/octet-stream ด้วย (ไฟล์ที่อัปโหลดผ่าน NAS/rclone มักติด mime นี้)"
+      }
+    ]
+  },
+  {
     "version": "2.9.1",
     "date": "2026-05-22",
     "title": "Fix — Transcript ค้างข้ามคลิปในโมดอล",
     "entries": [
-      { "type": "fixed", "text": "แก้บัค transcript ของคลิปก่อนหน้าค้างอยู่ในโมดอลเมื่อเปิดคลิปใหม่ (openModal() ไม่ได้ล้าง .modal-transcript ใน .modal-info)" },
-      { "type": "fixed", "text": "กัน race condition: ถ้าผู้ใช้สลับคลิปก่อน fetch VTT/asset เสร็จ ผลของคลิปเก่าจะไม่ไปแสดงในคลิปใหม่ (เพิ่ม request token check)" }
+      {
+        "type": "fixed",
+        "text": "แก้บัค transcript ของคลิปก่อนหน้าค้างอยู่ในโมดอลเมื่อเปิดคลิปใหม่ (openModal() ไม่ได้ล้าง .modal-transcript ใน .modal-info)"
+      },
+      {
+        "type": "fixed",
+        "text": "กัน race condition: ถ้าผู้ใช้สลับคลิปก่อน fetch VTT/asset เสร็จ ผลของคลิปเก่าจะไม่ไปแสดงในคลิปใหม่ (เพิ่ม request token check)"
+      }
     ]
   },
   {
@@ -13,13 +66,34 @@
     "date": "2026-04-22",
     "title": "Folder Browser — Tree View + Download ZIP",
     "entries": [
-      { "type": "added", "text": "Folder browser redesign: sidebar tree ที่ expand/collapse ได้ทุกระดับ (ไม่จำกัดความลึก)" },
-      { "type": "added", "text": "แสดงโฟลเดอร์ย่อย + จำนวนไฟล์ครบทุก level (Archive, Global Focus, VIDEO2026hires > VIDEO2026 > 1.NEWS ฯลฯ)" },
-      { "type": "added", "text": "คลิกโฟลเดอร์เพื่อดูสื่อภายใน พร้อม breadcrumb, type filter, pagination" },
-      { "type": "added", "text": "ปุ่ม 'ดาวน์โหลดโฟลเดอร์' — สร้าง ZIP ของไฟล์ทั้งหมดในโฟลเดอร์ (ดึงจาก Wasabi โดยตรง, รองรับสูงสุด 300 ไฟล์)" },
-      { "type": "added", "text": "บันทึก log การดาวน์โหลดโฟลเดอร์ (ใครดาวน์โหลดโฟลเดอร์อะไร กี่ไฟล์)" },
-      { "type": "added", "text": "เมนู 'โฟลเดอร์' ใน sidebar ซ้าย — เข้าถึงได้ทุกหน้า" },
-      { "type": "improved", "text": "Asset cards บนหน้า browse รองรับ select mode, multi-select, และเปิด modal เหมือนหน้าค้นหา" }
+      {
+        "type": "added",
+        "text": "Folder browser redesign: sidebar tree ที่ expand/collapse ได้ทุกระดับ (ไม่จำกัดความลึก)"
+      },
+      {
+        "type": "added",
+        "text": "แสดงโฟลเดอร์ย่อย + จำนวนไฟล์ครบทุก level (Archive, Global Focus, VIDEO2026hires > VIDEO2026 > 1.NEWS ฯลฯ)"
+      },
+      {
+        "type": "added",
+        "text": "คลิกโฟลเดอร์เพื่อดูสื่อภายใน พร้อม breadcrumb, type filter, pagination"
+      },
+      {
+        "type": "added",
+        "text": "ปุ่ม 'ดาวน์โหลดโฟลเดอร์' — สร้าง ZIP ของไฟล์ทั้งหมดในโฟลเดอร์ (ดึงจาก Wasabi โดยตรง, รองรับสูงสุด 300 ไฟล์)"
+      },
+      {
+        "type": "added",
+        "text": "บันทึก log การดาวน์โหลดโฟลเดอร์ (ใครดาวน์โหลดโฟลเดอร์อะไร กี่ไฟล์)"
+      },
+      {
+        "type": "added",
+        "text": "เมนู 'โฟลเดอร์' ใน sidebar ซ้าย — เข้าถึงได้ทุกหน้า"
+      },
+      {
+        "type": "improved",
+        "text": "Asset cards บนหน้า browse รองรับ select mode, multi-select, และเปิด modal เหมือนหน้าค้นหา"
+      }
     ]
   },
   {
@@ -27,11 +101,26 @@
     "date": "2026-04-21",
     "title": "Video Transcript with Time Index",
     "entries": [
-      { "type": "added", "text": "Transcript panel ใน modal — วีดิโอที่มี subtitles (VTT) จะแสดง transcript พร้อม time index ด้านล่าง metadata" },
-      { "type": "added", "text": "คลิกที่ cue ใดก็ได้เพื่อ seek วีดิโอไปยังตำแหน่งนั้นทันที" },
-      { "type": "added", "text": "Highlight active cue — cue ที่กำลังเล่นอยู่จะถูก highlight และ scroll ให้เห็นอัตโนมัติ" },
-      { "type": "added", "text": "VTT proxy endpoint (/proxy/vtt/:id) — ดึง subtitle จาก Mimir server-side เพื่อหลีกเลี่ยงปัญหา CORS" },
-      { "type": "fixed", "text": "Modal scroll — เนื้อหา metadata และ transcript เลื่อนได้แล้วเมื่อมีเนื้อหายาว" }
+      {
+        "type": "added",
+        "text": "Transcript panel ใน modal — วีดิโอที่มี subtitles (VTT) จะแสดง transcript พร้อม time index ด้านล่าง metadata"
+      },
+      {
+        "type": "added",
+        "text": "คลิกที่ cue ใดก็ได้เพื่อ seek วีดิโอไปยังตำแหน่งนั้นทันที"
+      },
+      {
+        "type": "added",
+        "text": "Highlight active cue — cue ที่กำลังเล่นอยู่จะถูก highlight และ scroll ให้เห็นอัตโนมัติ"
+      },
+      {
+        "type": "added",
+        "text": "VTT proxy endpoint (/proxy/vtt/:id) — ดึง subtitle จาก Mimir server-side เพื่อหลีกเลี่ยงปัญหา CORS"
+      },
+      {
+        "type": "fixed",
+        "text": "Modal scroll — เนื้อหา metadata และ transcript เลื่อนได้แล้วเมื่อมีเนื้อหายาว"
+      }
     ]
   },
   {
@@ -39,8 +128,14 @@
     "date": "2026-04-21",
     "title": "HLS Video Playback + User Guide",
     "entries": [
-      { "type": "added", "text": "เล่นวีดิโอ HLS (.m3u8) ได้โดยตรงใน browser ผ่าน HLS.js (Chrome/Firefox) และ native HLS (Safari)" },
-      { "type": "added", "text": "คู่มือการใช้งาน (?) — อธิบายวิธีค้นหา advanced, semantic search, multi-select, Google Docs" }
+      {
+        "type": "added",
+        "text": "เล่นวีดิโอ HLS (.m3u8) ได้โดยตรงใน browser ผ่าน HLS.js (Chrome/Firefox) และ native HLS (Safari)"
+      },
+      {
+        "type": "added",
+        "text": "คู่มือการใช้งาน (?) — อธิบายวิธีค้นหา advanced, semantic search, multi-select, Google Docs"
+      }
     ]
   },
   {
@@ -48,12 +143,30 @@
     "date": "2026-04-21",
     "title": "Semantic Search — ค้นหาด้วยความหมาย AI บนหน้าหลัก",
     "entries": [
-      { "type": "added", "text": "ปุ่ม 'Semantic' ใน chips bar — กดเพื่อสลับโหมด semantic/keyword search ได้ทันที" },
-      { "type": "added", "text": "Semantic mode ใช้ Vector DB (Qdrant + fastembed) ค้นหาด้วยความหมาย รองรับภาษาไทย-อังกฤษ" },
-      { "type": "added", "text": "แสดง badge 'Semantic' บน results header และ score (%) บนการ์ดแต่ละใบ" },
-      { "type": "added", "text": "พารามิเตอร์ semantic=1 ถูก preserve ตลอด: pagination, type chips, form submit" },
-      { "type": "added", "text": "Error message เฉพาะเมื่อ metadata-tool ยังไม่พร้อม (Qdrant ยังไม่ได้ index)" },
-      { "type": "added", "text": "เพิ่ม METADATA_TOOL_URL ใน .env.example" }
+      {
+        "type": "added",
+        "text": "ปุ่ม 'Semantic' ใน chips bar — กดเพื่อสลับโหมด semantic/keyword search ได้ทันที"
+      },
+      {
+        "type": "added",
+        "text": "Semantic mode ใช้ Vector DB (Qdrant + fastembed) ค้นหาด้วยความหมาย รองรับภาษาไทย-อังกฤษ"
+      },
+      {
+        "type": "added",
+        "text": "แสดง badge 'Semantic' บน results header และ score (%) บนการ์ดแต่ละใบ"
+      },
+      {
+        "type": "added",
+        "text": "พารามิเตอร์ semantic=1 ถูก preserve ตลอด: pagination, type chips, form submit"
+      },
+      {
+        "type": "added",
+        "text": "Error message เฉพาะเมื่อ metadata-tool ยังไม่พร้อม (Qdrant ยังไม่ได้ index)"
+      },
+      {
+        "type": "added",
+        "text": "เพิ่ม METADATA_TOOL_URL ใน .env.example"
+      }
     ]
   },
   {
@@ -61,13 +174,34 @@
     "date": "2026-04-21",
     "title": "Multi-select & Google Docs Integration",
     "entries": [
-      { "type": "added", "text": "Multi-select mode — กดปุ่ม 'เลือก' เพื่อเลือกหลาย asset พร้อมกัน พร้อม visual indicator บนการ์ด" },
-      { "type": "added", "text": "Float bar — แสดงขึ้นมาเมื่อเลือก asset: ดาวน์โหลดทั้งหมด, Copy ลิงก์ทั้งหมด, เปิด Google Doc" },
-      { "type": "added", "text": "Google Docs panel — เชื่อมต่อกับ Google Docs ของบัญชีที่ล็อคอิน เลือก doc จากรายการล่าสุด แล้วแทรกลิงก์ไฟล์ได้ในคลิกเดียว" },
-      { "type": "added", "text": "Google Drive + Docs OAuth scope — เพิ่ม drive.metadata.readonly และ documents scope เพื่อแสดงเอกสารล่าสุดและ append ข้อความ" },
-      { "type": "added", "text": "API: GET /api/gdocs/recent — ดึงรายการ Google Docs ล่าสุดของ user" },
-      { "type": "added", "text": "API: POST /api/gdocs/append — แทรกลิงก์ไฟล์ท้าย Google Doc ที่เลือก ผ่าน Docs batchUpdate API" },
-      { "type": "added", "text": "Toast notification — แสดง feedback เมื่อ copy ลิงก์สำเร็จ หรือเกิดข้อผิดพลาด" }
+      {
+        "type": "added",
+        "text": "Multi-select mode — กดปุ่ม 'เลือก' เพื่อเลือกหลาย asset พร้อมกัน พร้อม visual indicator บนการ์ด"
+      },
+      {
+        "type": "added",
+        "text": "Float bar — แสดงขึ้นมาเมื่อเลือก asset: ดาวน์โหลดทั้งหมด, Copy ลิงก์ทั้งหมด, เปิด Google Doc"
+      },
+      {
+        "type": "added",
+        "text": "Google Docs panel — เชื่อมต่อกับ Google Docs ของบัญชีที่ล็อคอิน เลือก doc จากรายการล่าสุด แล้วแทรกลิงก์ไฟล์ได้ในคลิกเดียว"
+      },
+      {
+        "type": "added",
+        "text": "Google Drive + Docs OAuth scope — เพิ่ม drive.metadata.readonly และ documents scope เพื่อแสดงเอกสารล่าสุดและ append ข้อความ"
+      },
+      {
+        "type": "added",
+        "text": "API: GET /api/gdocs/recent — ดึงรายการ Google Docs ล่าสุดของ user"
+      },
+      {
+        "type": "added",
+        "text": "API: POST /api/gdocs/append — แทรกลิงก์ไฟล์ท้าย Google Doc ที่เลือก ผ่าน Docs batchUpdate API"
+      },
+      {
+        "type": "added",
+        "text": "Toast notification — แสดง feedback เมื่อ copy ลิงก์สำเร็จ หรือเกิดข้อผิดพลาด"
+      }
     ]
   },
   {
@@ -75,13 +209,34 @@
     "date": "2026-04-21",
     "title": "Vector Search — ค้นหาเชิงความหมายด้วย Qdrant",
     "entries": [
-      { "type": "added", "text": "เพิ่ม Qdrant Vector Database เป็น Docker service ใหม่ใน docker-compose.yml — ข้อมูลเก็บใน ./data/qdrant" },
-      { "type": "added", "text": "Semantic search API: GET /ai-tool/api/vector/search?q=... — ค้นหาด้วยความหมาย รองรับภาษาไทยและอังกฤษ" },
-      { "type": "added", "text": "Index API: POST /ai-tool/api/vector/index/{item_id} — index asset เดี่ยว และ POST /ai-tool/api/vector/index-all — index ทั้งหมดที่ done" },
-      { "type": "added", "text": "Stats API: GET /ai-tool/api/vector/stats — แสดงจำนวน vectors ใน collection" },
-      { "type": "added", "text": "Auto-index: asset ที่ผ่าน AI analyze (reanalyze) จะถูก index เข้า Vector DB อัตโนมัติ" },
-      { "type": "added", "text": "Embedding model: paraphrase-multilingual-MiniLM-L12-v2 ผ่าน fastembed (ONNX) — ไม่ต้อง PyTorch, รองรับ 50+ ภาษา" },
-      { "type": "added", "text": "QDRANT_URL และ QDRANT_COLLECTION เพิ่มใน .env.example" }
+      {
+        "type": "added",
+        "text": "เพิ่ม Qdrant Vector Database เป็น Docker service ใหม่ใน docker-compose.yml — ข้อมูลเก็บใน ./data/qdrant"
+      },
+      {
+        "type": "added",
+        "text": "Semantic search API: GET /ai-tool/api/vector/search?q=... — ค้นหาด้วยความหมาย รองรับภาษาไทยและอังกฤษ"
+      },
+      {
+        "type": "added",
+        "text": "Index API: POST /ai-tool/api/vector/index/{item_id} — index asset เดี่ยว และ POST /ai-tool/api/vector/index-all — index ทั้งหมดที่ done"
+      },
+      {
+        "type": "added",
+        "text": "Stats API: GET /ai-tool/api/vector/stats — แสดงจำนวน vectors ใน collection"
+      },
+      {
+        "type": "added",
+        "text": "Auto-index: asset ที่ผ่าน AI analyze (reanalyze) จะถูก index เข้า Vector DB อัตโนมัติ"
+      },
+      {
+        "type": "added",
+        "text": "Embedding model: paraphrase-multilingual-MiniLM-L12-v2 ผ่าน fastembed (ONNX) — ไม่ต้อง PyTorch, รองรับ 50+ ภาษา"
+      },
+      {
+        "type": "added",
+        "text": "QDRANT_URL และ QDRANT_COLLECTION เพิ่มใน .env.example"
+      }
     ]
   },
   {
@@ -89,10 +244,22 @@
     "date": "2026-04-17",
     "title": "AI Metadata Tool — รวมเครื่องมือใส่ Metadata ด้วย AI",
     "entries": [
-      { "type": "added", "text": "รวม mimir-metadata-tool (Python/FastAPI) เป็น service คู่ใน docker-compose.yml" },
-      { "type": "added", "text": "ลิงก์ 'AI Metadata' ใน sidebar สำหรับ Admin — เปิดใน tab ใหม่" },
-      { "type": "added", "text": "Proxy route /ai-tool/* → metadata-tool:8000 ผ่าน http-proxy-middleware (admin only)" },
-      { "type": "added", "text": "รองรับ sub-path ผ่าน APP_ROOT_PATH env — metadata tool ใช้งานได้ทั้ง standalone และ behind proxy" }
+      {
+        "type": "added",
+        "text": "รวม mimir-metadata-tool (Python/FastAPI) เป็น service คู่ใน docker-compose.yml"
+      },
+      {
+        "type": "added",
+        "text": "ลิงก์ 'AI Metadata' ใน sidebar สำหรับ Admin — เปิดใน tab ใหม่"
+      },
+      {
+        "type": "added",
+        "text": "Proxy route /ai-tool/* → metadata-tool:8000 ผ่าน http-proxy-middleware (admin only)"
+      },
+      {
+        "type": "added",
+        "text": "รองรับ sub-path ผ่าน APP_ROOT_PATH env — metadata tool ใช้งานได้ทั้ง standalone และ behind proxy"
+      }
     ]
   },
   {
@@ -100,11 +267,26 @@
     "date": "2026-04-15",
     "title": "Folder Browser — เลือกดูสื่อทีละโฟลเดอร์",
     "entries": [
-      { "type": "added", "text": "หน้า /browse แสดงรายการโฟลเดอร์ทั้งหมดพร้อมจำนวนไฟล์" },
-      { "type": "added", "text": "คลิกโฟลเดอร์ → ดูสื่อภายใน พร้อม breadcrumb นำทาง" },
-      { "type": "added", "text": "โฟลเดอร์ย่อย (sub-folder) แสดงให้คลิกไปต่อได้" },
-      { "type": "added", "text": "กรองรูปภาพ/วีดิโอภายในโฟลเดอร์ได้" },
-      { "type": "added", "text": "chip 'โฟลเดอร์' บน chips bar เข้าถึงได้จากทุกหน้า" }
+      {
+        "type": "added",
+        "text": "หน้า /browse แสดงรายการโฟลเดอร์ทั้งหมดพร้อมจำนวนไฟล์"
+      },
+      {
+        "type": "added",
+        "text": "คลิกโฟลเดอร์ → ดูสื่อภายใน พร้อม breadcrumb นำทาง"
+      },
+      {
+        "type": "added",
+        "text": "โฟลเดอร์ย่อย (sub-folder) แสดงให้คลิกไปต่อได้"
+      },
+      {
+        "type": "added",
+        "text": "กรองรูปภาพ/วีดิโอภายในโฟลเดอร์ได้"
+      },
+      {
+        "type": "added",
+        "text": "chip 'โฟลเดอร์' บน chips bar เข้าถึงได้จากทุกหน้า"
+      }
     ]
   },
   {
@@ -112,13 +294,34 @@
     "date": "2026-04-07",
     "title": "Admin Console — User Management & Activity Logs",
     "entries": [
-      { "type": "added", "text": "Admin Console แบบ 4 แท็บ: ภาพรวม / ผู้ใช้งาน / กิจกรรม / Git Commits" },
-      { "type": "added", "text": "ระบบจัดการผู้ใช้: เพิ่ม / แก้ไข Role & สิทธิ์ / ระงับ / ลบ" },
-      { "type": "added", "text": "Auto-register ผู้ใช้เมื่อ Login ครั้งแรกด้วย Google OAuth" },
-      { "type": "added", "text": "บันทึก users ลง data/users.json — คงอยู่บน Railway Volume" },
-      { "type": "added", "text": "Tab กิจกรรม: ดู Log ของแต่ละคน, filter ตาม user, ดูประวัติดาวน์โหลด" },
-      { "type": "added", "text": "JWT token TTL ลดเหลือ 2 ชั่วโมง (เดิม 8 ชั่วโมง)" },
-      { "type": "added", "text": "บัญชีที่ถูก Suspend จะถูกบล็อกทันทีเมื่อ Login" }
+      {
+        "type": "added",
+        "text": "Admin Console แบบ 4 แท็บ: ภาพรวม / ผู้ใช้งาน / กิจกรรม / Git Commits"
+      },
+      {
+        "type": "added",
+        "text": "ระบบจัดการผู้ใช้: เพิ่ม / แก้ไข Role & สิทธิ์ / ระงับ / ลบ"
+      },
+      {
+        "type": "added",
+        "text": "Auto-register ผู้ใช้เมื่อ Login ครั้งแรกด้วย Google OAuth"
+      },
+      {
+        "type": "added",
+        "text": "บันทึก users ลง data/users.json — คงอยู่บน Railway Volume"
+      },
+      {
+        "type": "added",
+        "text": "Tab กิจกรรม: ดู Log ของแต่ละคน, filter ตาม user, ดูประวัติดาวน์โหลด"
+      },
+      {
+        "type": "added",
+        "text": "JWT token TTL ลดเหลือ 2 ชั่วโมง (เดิม 8 ชั่วโมง)"
+      },
+      {
+        "type": "added",
+        "text": "บัญชีที่ถูก Suspend จะถูกบล็อกทันทีเมื่อ Login"
+      }
     ]
   },
   {
@@ -126,12 +329,30 @@
     "date": "2026-04-07",
     "title": "YouTube-Style UI + Recent Updates Landing Page",
     "entries": [
-      { "type": "improved", "text": "Header ปรับตาม Dark/Light theme อัตโนมัติ (ไม่ hardcode สีขาว)" },
-      { "type": "improved", "text": "โลโก้ใหญ่ขึ้น (36px) เด่นกว่าเดิม" },
-      { "type": "added", "text": "Search bar กลางหัว header แบบ YouTube — ค้นหาได้จากทุกหน้า" },
-      { "type": "added", "text": "Chips bar: ทั้งหมด / รูปภาพ / วีดิโอ / ค้นหาขั้นสูง แบบ YouTube" },
-      { "type": "added", "text": "Landing page แสดงโฟลเดอร์ที่มีสื่อเข้ามาใหม่ย้อนหลัง 7 วัน" },
-      { "type": "added", "text": "Notice bar แจ้งเตือนขอบเขตวีดิโอปี 2026 (Project Mimir test team)" }
+      {
+        "type": "improved",
+        "text": "Header ปรับตาม Dark/Light theme อัตโนมัติ (ไม่ hardcode สีขาว)"
+      },
+      {
+        "type": "improved",
+        "text": "โลโก้ใหญ่ขึ้น (36px) เด่นกว่าเดิม"
+      },
+      {
+        "type": "added",
+        "text": "Search bar กลางหัว header แบบ YouTube — ค้นหาได้จากทุกหน้า"
+      },
+      {
+        "type": "added",
+        "text": "Chips bar: ทั้งหมด / รูปภาพ / วีดิโอ / ค้นหาขั้นสูง แบบ YouTube"
+      },
+      {
+        "type": "added",
+        "text": "Landing page แสดงโฟลเดอร์ที่มีสื่อเข้ามาใหม่ย้อนหลัง 7 วัน"
+      },
+      {
+        "type": "added",
+        "text": "Notice bar แจ้งเตือนขอบเขตวีดิโอปี 2026 (Project Mimir test team)"
+      }
     ]
   },
   {
@@ -139,13 +360,34 @@
     "date": "2026-04-06",
     "title": "Security Hardening ก่อน Production",
     "entries": [
-      { "type": "added", "text": "Helmet.js — HTTP security headers (CSP, X-Frame-Options, HSTS, X-Content-Type-Options)" },
-      { "type": "added", "text": "Rate limiting: search 60 req/min, auth 20 req/15 min" },
-      { "type": "added", "text": "Input validation บน /asset/:id และ /proxy/thumbnail/:id (alphanumeric pattern, max 100 chars)" },
-      { "type": "improved", "text": "Session cookie: httpOnly=true, secure=true (production), sameSite=lax" },
-      { "type": "improved", "text": "Body size limit: 100kb เพื่อป้องกัน payload flooding" },
-      { "type": "fixed", "text": "ลบ hardcoded credentials ออกจาก config/mimir.js — ใช้ env vars เท่านั้น" },
-      { "type": "fixed", "text": "Error handler ไม่ส่ง stack trace กลับไปให้ client" }
+      {
+        "type": "added",
+        "text": "Helmet.js — HTTP security headers (CSP, X-Frame-Options, HSTS, X-Content-Type-Options)"
+      },
+      {
+        "type": "added",
+        "text": "Rate limiting: search 60 req/min, auth 20 req/15 min"
+      },
+      {
+        "type": "added",
+        "text": "Input validation บน /asset/:id และ /proxy/thumbnail/:id (alphanumeric pattern, max 100 chars)"
+      },
+      {
+        "type": "improved",
+        "text": "Session cookie: httpOnly=true, secure=true (production), sameSite=lax"
+      },
+      {
+        "type": "improved",
+        "text": "Body size limit: 100kb เพื่อป้องกัน payload flooding"
+      },
+      {
+        "type": "fixed",
+        "text": "ลบ hardcoded credentials ออกจาก config/mimir.js — ใช้ env vars เท่านั้น"
+      },
+      {
+        "type": "fixed",
+        "text": "Error handler ไม่ส่ง stack trace กลับไปให้ client"
+      }
     ]
   },
   {
@@ -153,11 +395,26 @@
     "date": "2026-04-05",
     "title": "Google OAuth Login + Activity Logging",
     "entries": [
-      { "type": "added", "text": "ระบบ Login ด้วย Google Workspace (@thestandard.co) — ตรวจสอบ domain ฝั่ง server" },
-      { "type": "added", "text": "Session-based authentication (8 ชั่วโมง)" },
-      { "type": "added", "text": "แสดงชื่อ-รูปโปรไฟล์ Google และปุ่ม 'ออกจากระบบ' บน header" },
-      { "type": "added", "text": "Activity Log บันทึก: login, logout, search, view asset, download" },
-      { "type": "added", "text": "ทุก route ต้อง login ก่อนใช้งาน — redirect อัตโนมัติ" }
+      {
+        "type": "added",
+        "text": "ระบบ Login ด้วย Google Workspace (@thestandard.co) — ตรวจสอบ domain ฝั่ง server"
+      },
+      {
+        "type": "added",
+        "text": "Session-based authentication (8 ชั่วโมง)"
+      },
+      {
+        "type": "added",
+        "text": "แสดงชื่อ-รูปโปรไฟล์ Google และปุ่ม 'ออกจากระบบ' บน header"
+      },
+      {
+        "type": "added",
+        "text": "Activity Log บันทึก: login, logout, search, view asset, download"
+      },
+      {
+        "type": "added",
+        "text": "ทุก route ต้อง login ก่อนใช้งาน — redirect อัตโนมัติ"
+      }
     ]
   },
   {
@@ -165,11 +422,26 @@
     "date": "2026-04-05",
     "title": "Admin Dashboard + Hamburger Sidebar + Changelog Panel",
     "entries": [
-      { "type": "added", "text": "Admin Dashboard (/admin) — สถิติการใช้งาน, top searches, download log (เฉพาะ admin)" },
-      { "type": "added", "text": "Hamburger menu เปิด Left Sidebar ซ้ายมือ" },
-      { "type": "added", "text": "Change Logs panel สไลด์จากขวา" },
-      { "type": "added", "text": "แสดงชื่อช่างภาพจาก PHOTOGRAPHER/ folder path บนการ์ดและ modal" },
-      { "type": "improved", "text": "ปุ่มดาวน์โหลดเปลี่ยนชื่อเป็น 'ดาวน์โหลด Hi-res' / 'ดาวน์โหลด Low-res'" }
+      {
+        "type": "added",
+        "text": "Admin Dashboard (/admin) — สถิติการใช้งาน, top searches, download log (เฉพาะ admin)"
+      },
+      {
+        "type": "added",
+        "text": "Hamburger menu เปิด Left Sidebar ซ้ายมือ"
+      },
+      {
+        "type": "added",
+        "text": "Change Logs panel สไลด์จากขวา"
+      },
+      {
+        "type": "added",
+        "text": "แสดงชื่อช่างภาพจาก PHOTOGRAPHER/ folder path บนการ์ดและ modal"
+      },
+      {
+        "type": "improved",
+        "text": "ปุ่มดาวน์โหลดเปลี่ยนชื่อเป็น 'ดาวน์โหลด Hi-res' / 'ดาวน์โหลด Low-res'"
+      }
     ]
   },
   {
@@ -177,11 +449,26 @@
     "date": "2026-04-04",
     "title": "รีแบรนด์ + Deploy Railway + Mobile Fix",
     "entries": [
-      { "type": "improved", "text": "เปลี่ยนโลโก้เป็น The Standard logo" },
-      { "type": "improved", "text": "เปลี่ยนชื่อเว็บเป็น 'Media Search DEMO'" },
-      { "type": "added", "text": "Deploy ขึ้น Railway.app ผ่าน GitHub auto-deploy" },
-      { "type": "fixed", "text": "Mobile login ผ่าน OAuth ไม่ได้ — เพิ่ม trust proxy สำหรับ Railway reverse proxy" },
-      { "type": "improved", "text": "Header responsive บนมือถือ" }
+      {
+        "type": "improved",
+        "text": "เปลี่ยนโลโก้เป็น The Standard logo"
+      },
+      {
+        "type": "improved",
+        "text": "เปลี่ยนชื่อเว็บเป็น 'Media Search DEMO'"
+      },
+      {
+        "type": "added",
+        "text": "Deploy ขึ้น Railway.app ผ่าน GitHub auto-deploy"
+      },
+      {
+        "type": "fixed",
+        "text": "Mobile login ผ่าน OAuth ไม่ได้ — เพิ่ม trust proxy สำหรับ Railway reverse proxy"
+      },
+      {
+        "type": "improved",
+        "text": "Header responsive บนมือถือ"
+      }
     ]
   },
   {
@@ -189,10 +476,22 @@
     "date": "2026-04-04",
     "title": "Dark Mode และ Thumbnail Grid",
     "entries": [
-      { "type": "added", "text": "ปุ่มสลับ Dark / Light Mode (ไอคอนพระจันทร์/ดวงอาทิตย์)" },
-      { "type": "added", "text": "จำธีมที่เลือกไว้ใน localStorage — โหลดหน้าใหม่ไม่ flash ขาว" },
-      { "type": "improved", "text": "เปลี่ยน thumbnail grid เป็นแบบ Masonry columns" },
-      { "type": "fixed", "text": "ภาพแนวตั้งแสดงผลแนวตั้ง ภาพแนวนอนแสดงผลแนวนอน — ไม่ crop" }
+      {
+        "type": "added",
+        "text": "ปุ่มสลับ Dark / Light Mode (ไอคอนพระจันทร์/ดวงอาทิตย์)"
+      },
+      {
+        "type": "added",
+        "text": "จำธีมที่เลือกไว้ใน localStorage — โหลดหน้าใหม่ไม่ flash ขาว"
+      },
+      {
+        "type": "improved",
+        "text": "เปลี่ยน thumbnail grid เป็นแบบ Masonry columns"
+      },
+      {
+        "type": "fixed",
+        "text": "ภาพแนวตั้งแสดงผลแนวตั้ง ภาพแนวนอนแสดงผลแนวนอน — ไม่ crop"
+      }
     ]
   },
   {
@@ -200,12 +499,30 @@
     "date": "2026-04-03",
     "title": "Advanced Search — ตัวกรองขั้นสูง",
     "entries": [
-      { "type": "added", "text": "Advanced Search panel — เปิด/ปิดได้ด้วยปุ่ม 'ค้นหาขั้นสูง'" },
-      { "type": "added", "text": "ค้นหาเฉพาะฟิลด์: Titles, People, Descriptions, Transcripts, Labels, Metadata, File, Detected text" },
-      { "type": "added", "text": "ตัวกรองช่วงวันที่สร้างสื่อ, ความยาววีดิโอ, Ingest Location" },
-      { "type": "added", "text": "เรียงผลลัพธ์ตามวันที่หรือชื่อ (ascending/descending)" },
-      { "type": "added", "text": "เลือกจำนวนผลลัพธ์ต่อหน้า (24 / 48 / 96)" },
-      { "type": "added", "text": "ปุ่ม 'ล้างตัวกรอง' reset ทุก field พร้อมค้นหาใหม่" }
+      {
+        "type": "added",
+        "text": "Advanced Search panel — เปิด/ปิดได้ด้วยปุ่ม 'ค้นหาขั้นสูง'"
+      },
+      {
+        "type": "added",
+        "text": "ค้นหาเฉพาะฟิลด์: Titles, People, Descriptions, Transcripts, Labels, Metadata, File, Detected text"
+      },
+      {
+        "type": "added",
+        "text": "ตัวกรองช่วงวันที่สร้างสื่อ, ความยาววีดิโอ, Ingest Location"
+      },
+      {
+        "type": "added",
+        "text": "เรียงผลลัพธ์ตามวันที่หรือชื่อ (ascending/descending)"
+      },
+      {
+        "type": "added",
+        "text": "เลือกจำนวนผลลัพธ์ต่อหน้า (24 / 48 / 96)"
+      },
+      {
+        "type": "added",
+        "text": "ปุ่ม 'ล้างตัวกรอง' reset ทุก field พร้อมค้นหาใหม่"
+      }
     ]
   },
   {
@@ -213,10 +530,22 @@
     "date": "2026-04-03",
     "title": "ทะลุข้อจำกัด 10,000 รายการของ Mimir API",
     "entries": [
-      { "type": "fixed", "text": "Mimir API มี hard cap ที่ 10,000 รายการ (Elasticsearch limit)" },
-      { "type": "added", "text": "ค้นพบและใช้ Scroll API (scroll=true + mScrollId) — ดึงได้ครบทุกรายการ" },
-      { "type": "improved", "text": "Browse mode ใช้ Scroll API — จาก 10,000 เป็น 300,000+ รายการ" },
-      { "type": "added", "text": "Scroll result cache (5 นาที) ไม่ดึงซ้ำเมื่อ page เดิม" }
+      {
+        "type": "fixed",
+        "text": "Mimir API มี hard cap ที่ 10,000 รายการ (Elasticsearch limit)"
+      },
+      {
+        "type": "added",
+        "text": "ค้นพบและใช้ Scroll API (scroll=true + mScrollId) — ดึงได้ครบทุกรายการ"
+      },
+      {
+        "type": "improved",
+        "text": "Browse mode ใช้ Scroll API — จาก 10,000 เป็น 300,000+ รายการ"
+      },
+      {
+        "type": "added",
+        "text": "Scroll result cache (5 นาที) ไม่ดึงซ้ำเมื่อ page เดิม"
+      }
     ]
   },
   {
@@ -224,10 +553,22 @@
     "date": "2026-04-02",
     "title": "แก้ปัญหาผลการค้นหาไม่ครอบคลุมเนื้อหาจริง",
     "entries": [
-      { "type": "fixed", "text": "ผลลัพธ์ถูก folder ครอบงำ — แก้ด้วยการ iterate batch ทีละ 500 รายการ กรองเฉพาะ image/video" },
-      { "type": "improved", "text": "เพิ่ม MAX_SCAN = 5,000 รายการ" },
-      { "type": "added", "text": "แสดง filter tab (ทั้งหมด / รูปภาพ / วีดิโอ) พร้อม badge จำนวน" },
-      { "type": "added", "text": "แสดงประเภทสื่อ badge และ duration badge บนการ์ด" }
+      {
+        "type": "fixed",
+        "text": "ผลลัพธ์ถูก folder ครอบงำ — แก้ด้วยการ iterate batch ทีละ 500 รายการ กรองเฉพาะ image/video"
+      },
+      {
+        "type": "improved",
+        "text": "เพิ่ม MAX_SCAN = 5,000 รายการ"
+      },
+      {
+        "type": "added",
+        "text": "แสดง filter tab (ทั้งหมด / รูปภาพ / วีดิโอ) พร้อม badge จำนวน"
+      },
+      {
+        "type": "added",
+        "text": "แสดงประเภทสื่อ badge และ duration badge บนการ์ด"
+      }
     ]
   },
   {
@@ -235,11 +576,26 @@
     "date": "2026-04-02",
     "title": "แก้ไขการเชื่อมต่อ Mimir API",
     "entries": [
-      { "type": "fixed", "text": "แก้ parameter ค้นหาจาก query= เป็น searchString=" },
-      { "type": "fixed", "text": "แก้ Auth Header จาก 'Bearer {token}' เป็น x-mimir-cognito-id-token" },
-      { "type": "added", "text": "Thumbnail Proxy Route (/proxy/thumbnail/:id) ดึง presigned S3 URL" },
-      { "type": "added", "text": "Modal แสดงตัวอย่างสื่อ — video player และ full-size image" },
-      { "type": "added", "text": "ปุ่มดาวน์โหลด Hi-Res" }
+      {
+        "type": "fixed",
+        "text": "แก้ parameter ค้นหาจาก query= เป็น searchString="
+      },
+      {
+        "type": "fixed",
+        "text": "แก้ Auth Header จาก 'Bearer {token}' เป็น x-mimir-cognito-id-token"
+      },
+      {
+        "type": "added",
+        "text": "Thumbnail Proxy Route (/proxy/thumbnail/:id) ดึง presigned S3 URL"
+      },
+      {
+        "type": "added",
+        "text": "Modal แสดงตัวอย่างสื่อ — video player และ full-size image"
+      },
+      {
+        "type": "added",
+        "text": "ปุ่มดาวน์โหลด Hi-Res"
+      }
     ]
   },
   {
@@ -247,11 +603,26 @@
     "date": "2026-04-01",
     "title": "เปิดตัวระบบ Mimir Media Search",
     "entries": [
-      { "type": "added", "text": "สร้างเว็บไซต์ Internal สำหรับค้นหาสื่อจาก Mimir DAM" },
-      { "type": "added", "text": "โครงสร้าง MVC ด้วย Node.js / Express.js / EJS" },
-      { "type": "added", "text": "Cognito SRP Authentication เพื่อเชื่อมต่อ Mimir API" },
-      { "type": "added", "text": "หน้าค้นหาหลักพร้อมแสดงจำนวนสื่อทั้งหมดในคลัง" },
-      { "type": "added", "text": "แสดงผลลัพธ์เป็น grid card พร้อม thumbnail" }
+      {
+        "type": "added",
+        "text": "สร้างเว็บไซต์ Internal สำหรับค้นหาสื่อจาก Mimir DAM"
+      },
+      {
+        "type": "added",
+        "text": "โครงสร้าง MVC ด้วย Node.js / Express.js / EJS"
+      },
+      {
+        "type": "added",
+        "text": "Cognito SRP Authentication เพื่อเชื่อมต่อ Mimir API"
+      },
+      {
+        "type": "added",
+        "text": "หน้าค้นหาหลักพร้อมแสดงจำนวนสื่อทั้งหมดในคลัง"
+      },
+      {
+        "type": "added",
+        "text": "แสดงผลลัพธ์เป็น grid card พร้อม thumbnail"
+      }
     ]
   }
 ]

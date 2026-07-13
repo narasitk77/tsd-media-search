@@ -31,10 +31,13 @@ app.use(helmet({
       scriptSrc:   ["'self'", "'unsafe-inline'"],   // unsafe-inline needed for anti-flash theme script
       styleSrc:    ["'self'", "'unsafe-inline'", 'fonts.googleapis.com'],
       fontSrc:     ["'self'", 'fonts.gstatic.com'],
-      imgSrc:      ["'self'", 'data:', 'lh3.googleusercontent.com', '*.amazonaws.com', '*.mjoll.no'],
+      imgSrc:      ["'self'", 'data:', '*.googleusercontent.com', 'drive.google.com', 'drive.usercontent.google.com', '*.amazonaws.com', '*.mjoll.no'],
       connectSrc:  ["'self'", '*.amazonaws.com', '*.mjoll.no', '*.cloudfront.net'],
       mediaSrc:    ["'self'", '*.amazonaws.com', '*.mjoll.no', '*.cloudfront.net'],
-      frameSrc:    ["'none'"],
+      // Drive video preview plays in an iframe (v2.10+) — 'none' was blocking it.
+      // accounts.google.com: the preview redirects there when the browser has no
+      // Google session; without it CSP leaves a silent black frame.
+      frameSrc:    ['https://drive.google.com', 'https://accounts.google.com'],
       objectSrc:   ["'none'"],
     },
   },

@@ -11,10 +11,12 @@ const VALID_PAGE_SIZES = new Set([24, 48, 96]);
 function str(v) { return (v || '').trim(); }
 
 // Per-user Google Drive auth from the session (granted at login).
+// email scopes the per-user thumbnail cache in driveModel.
 function driveAuth(req) {
   return {
     accessToken:  req.session && req.session.gToken,
     refreshToken: req.session && req.session.gRefresh,
+    email:        req.user && req.user.email,
   };
 }
 
@@ -195,6 +197,20 @@ async function vttProxy(req, res) {
   }
 }
 
+// ── Download redirect (Drive files) ────────────────────────────
+// Logs server-side, then hands the user to the Google Drive page — Google
+// serves the bytes (master MXF etc.), our server never carries the file.
+function download(req, res) {
+  const id = req.params.id;
+  if (!id.startsWith('drive:')) return res.status(400).json({ success: false, message: 'drive files only' });
+  const fileId = id.slice(6);
+  // title/type come from the client for log readability — same trust level as /log/download
+  const title     = typeof req.query.title === 'string' ? req.query.title.slice(0, 200) : null;
+  const mediaType = typeof req.query.type  === 'string' ? req.query.type.slice(0, 20)   : null;
+  logModel.log(req.user && req.user.email, 'download', { assetId: id, title, mediaType, via: 'drive-redirect' });
+  res.redirect(302, `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/view`);
+}
+
 // ── Asset detail (JSON) ────────────────────────────────────────
 async function assetDetail(req, res) {
   try {
@@ -221,4 +237,4 @@ async function assetDetail(req, res) {
   }
 }
 
-module.exports = { index, search, thumbnailProxy, vttProxy, assetDetail };
+module.exports = { index, search, thumbnailProxy, vttProxy, assetDetail, download };
