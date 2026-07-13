@@ -169,8 +169,24 @@ router.get('/asset/:id', function (req, res, next) {
   next();
 }, controller.assetDetail);
 
+// Reject cross-site requests (CSRF) — auth cookies are sameSite:lax, so a
+// cross-site link click would still carry them into log-writing endpoints.
+function rejectCrossSite(req, res, next) {
+  const site = req.get('sec-fetch-site');
+  if (site && site !== 'same-origin' && site !== 'same-site' && site !== 'none') {
+    return res.status(403).end();
+  }
+  next();
+}
+
+// Download a Drive file — logs, then 302 to the Google Drive page (Google serves the bytes)
+router.get('/download/:id', rejectCrossSite, function (req, res, next) {
+  if (!SAFE_ID.test(req.params.id)) return res.status(400).end();
+  next();
+}, controller.download);
+
 // ── Download log (called by frontend JS) ──────────────────────
-router.post('/log/download', function (req, res) {
+router.post('/log/download', rejectCrossSite, function (req, res) {
   const { assetId, title, mediaType } = req.body || {};
   if (!assetId || !SAFE_ID.test(String(assetId))) return res.json({ ok: false });
   const safeTitle     = typeof title     === 'string' ? title.slice(0, 200)     : null;
